@@ -2,7 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f5f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c111b" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mon sidour">
 <title>Mon sidour</title>
 <meta name="claude:search" content="Livre de prières juif (sidour) de rite séfarade : offices du matin, de l'après-midi et du soir pour la semaine et pour Chabbat, avec un guide pas à pas pour mettre les téfilines et le talit. Chaque ligne est affichée en hébreu vocalisé avec sa phonétique française juste en dessous, et des instructions en français indiquent les gestes, les passages réservés au minyan et la fin de la Amida. Présentation sobre, bleu et ambre, pensée pour le téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,21 +40,27 @@
   --minyan:#63d2be; --minyan-bg:#0f2a27; --special:#c3a6ec; --special-bg:#221a30;
 }
 *{box-sizing:border-box}
-html{scroll-padding-top:110px}
+html{scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .wrap{max-width:660px;margin:0 auto;padding:0 16px}
 
-header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:10px;padding:10px 0 8px}
-.brand{font-weight:700;letter-spacing:.01em;margin-right:auto;min-width:0;overflow-wrap:anywhere;line-height:1.2}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.brand{font-weight:700;font-size:1.6rem;letter-spacing:-.01em;padding:14px 0 10px}
 body:not(.home) #ttl{display:none}
-#b-home{margin-right:auto}
-.ghost{white-space:nowrap}
-h1.ot{font-size:1.5rem;line-height:1.2;margin:0 0 2px}
-p.os{margin:0 0 14px;color:var(--muted)}
-body.home #b-home,body.home #b-toc,body.home .where,body.home .ticks{display:none}
+body.home .where,body.home .ticks{display:none}
+body.home header.top{border-bottom-color:transparent}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:0 4px}
+.nav button{background:none;border:0;padding:8px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.7rem;font-weight:600;color:var(--muted);min-height:54px}
+.nav button[aria-current="page"],.nav button[aria-expanded="true"]{color:var(--accent)}
+.nav button:disabled{opacity:.35;cursor:default}
+.scrim{position:fixed;inset:0;z-index:30;background:rgba(8,12,20,.45);display:none}
+.scrim.on{display:block}
+.sheets{position:fixed;left:0;right:0;bottom:calc(54px + env(safe-area-inset-bottom));z-index:35;pointer-events:none}
+.sheets .wrap{padding:0}
+.sheets .panel{pointer-events:auto;border-radius:18px 18px 0 0;border-bottom:0;margin:0;padding:16px 16px 20px;max-height:70vh;box-shadow:0 -8px 30px rgba(0,0,0,.18)}
 .hero{background:var(--accent);color:#fff;border-radius:16px;padding:18px 16px;margin-bottom:22px}
 .hero small{display:block;font-size:.8rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;opacity:.85}
 .hero strong{display:block;font-size:1.5rem;line-height:1.2;margin:4px 0 2px;text-wrap:balance}
@@ -69,9 +80,8 @@ details.notice summary{cursor:pointer;font-weight:600}
 details.notice p{margin:8px 0 0}
 details.more{margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
 details.more summary{cursor:pointer;font-size:.875rem;font-weight:600;color:var(--muted);padding:6px 0}
-.brand span{font-family:var(--he);font-weight:500;color:var(--muted);margin-left:6px}
-.ghost{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:.875rem;font-weight:500}
-.ghost[aria-expanded="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+h1.ot{font-size:1.5rem;line-height:1.2;margin:0 0 2px}
+p.os{margin:0 0 14px;color:var(--muted)}
 .tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;padding-bottom:8px}
 ol.steps{margin:12px 0 18px;padding-left:1.4em;display:flex;flex-direction:column;gap:10px}
 ol.steps li{padding-left:4px}
@@ -85,7 +95,7 @@ ol.steps li::marker{font-weight:700;color:var(--accent)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tab[aria-selected="true"]{color:#0c111b}}
 .tab[aria-selected="true"] small{color:inherit;opacity:.85}
 
-.where{display:flex;align-items:center;gap:10px;padding:0 0 8px;font-size:.875rem;min-height:30px}
+.where{display:flex;align-items:center;gap:10px;padding:10px 0 8px;font-size:.875rem;min-height:30px}
 .where .now{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:500}
 .where .now em{font-style:normal;color:var(--muted);font-weight:400}
 .ticks{display:none;gap:2px;padding-bottom:8px}
@@ -108,7 +118,8 @@ ol.steps li::marker{font-weight:700;color:var(--accent)}
 .toc .num{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.8rem;min-width:1.5em}
 .toc .h{margin-left:auto;font-family:var(--he);color:var(--muted)}
 
-main{padding:16px 0 80px}
+main{padding:16px 16px calc(90px + env(safe-area-inset-bottom))}
+body.home main{padding-top:4px}
 .notice{background:var(--note-bg);color:var(--note-ink);border-radius:10px;padding:10px 12px;font-size:.9rem;margin-bottom:16px}
 section.part{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 16px 20px;margin-bottom:16px}
 .ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:10px}
@@ -158,12 +169,14 @@ footer a{color:var(--accent)}
 <body class="ess solo d-both">
 <header class="top">
   <div class="wrap">
-    <div class="bar">
-      <button class="ghost" id="b-home" aria-label="Retour à l'accueil">‹ Accueil</button>
-      <div class="brand" id="ttl">Mon sidour</div>
-      <button class="ghost" id="b-toc" aria-expanded="false" aria-controls="p-toc">Sommaire</button>
-      <button class="ghost" id="b-set" aria-expanded="false" aria-controls="p-set">Réglages</button>
-    </div>
+    <div class="brand" id="ttl">Mon sidour</div>
+    <div class="where"><div class="now" id="now">Chargement</div></div>
+    <div class="ticks" id="ticks" aria-hidden="true"></div>
+  </div>
+</header>
+<main class="wrap" id="main"><div class="load">Chargement des prières…</div></main>
+<div class="scrim" id="scrim"></div>
+<div class="sheets"><div class="wrap">
     <div class="panel" id="p-set">
       <div class="set"><span>Je prie</span><div class="seg" data-k="who"><button data-v="solo">Seul</button><button data-v="minyan">À la synagogue</button></div></div>
       <div class="set"><span>Texte affiché</span><div class="seg" data-k="disp"><button data-v="both">Hébreu + phonétique</button><button data-v="he">Hébreu</button><button data-v="tr">Phonétique</button></div></div>
@@ -177,11 +190,13 @@ footer a{color:var(--accent)}
       </details>
     </div>
     <div class="panel" id="p-toc"><ol class="toc" id="toc"></ol></div>
-    <div class="where"><div class="now" id="now">Chargement</div></div>
-    <div class="ticks" id="ticks" aria-hidden="true"></div>
-  </div>
-</header>
-<main class="wrap" id="main"><div class="load">Chargement des prières…</div></main>
+</div></div>
+<nav class="nav" aria-label="Navigation"><div class="wrap">
+  <button id="b-home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>Accueil</span></button>
+  <button id="b-gui"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/></svg><span>Guides</span></button>
+  <button id="b-toc" aria-expanded="false" aria-controls="p-toc"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Sommaire</span></button>
+  <button id="b-set" aria-expanded="false" aria-controls="p-set"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Réglages</span></button>
+</div></nav>
 
 <script>
 (function(){
@@ -195,7 +210,7 @@ footer a{color:var(--accent)}
 
   function applyPrefs(){
     document.body.className=prefs.ver+' '+prefs.who+' d-'+prefs.disp+' l-'+prefs.lay+(cur?'':' home');
-    document.documentElement.style.setProperty('--fs',prefs.fs);
+    document.documentElement.style.setProperty('--fs',prefs.fs);navState();
     document.querySelectorAll('.seg[data-k]').forEach(function(g){
       g.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(prefs[g.dataset.k]===b.dataset.v));});
     });
@@ -205,15 +220,23 @@ footer a{color:var(--accent)}
   });
   $('fs-m').addEventListener('click',function(){prefs.fs=Math.max(.8,+(prefs.fs-.1).toFixed(2));save();applyPrefs();});
   $('fs-p').addEventListener('click',function(){prefs.fs=Math.min(1.6,+(prefs.fs+.1).toFixed(2));save();applyPrefs();});
-  function panel(btn,p,other,op){
+  function closePanels(){['p-toc','p-set'].forEach(function(p){$(p).classList.remove('open');});
+    $('b-toc').setAttribute('aria-expanded','false');$('b-set').setAttribute('aria-expanded','false');$('scrim').classList.remove('on');}
+  function panel(btn,p){
     $(btn).addEventListener('click',function(){
-      var open=!$(p).classList.contains('open');
-      $(p).classList.toggle('open',open);$(btn).setAttribute('aria-expanded',String(open));
-      $(op).classList.remove('open');$(other).setAttribute('aria-expanded','false');
+      var open=!$(p).classList.contains('open');closePanels();
+      if(open){$(p).classList.add('open');$(btn).setAttribute('aria-expanded','true');$('scrim').classList.add('on');}
     });
   }
-  panel('b-set','p-set','b-toc','p-toc');panel('b-toc','p-toc','b-set','p-set');
-
+  panel('b-set','p-set');panel('b-toc','p-toc');
+  $('scrim').addEventListener('click',closePanels);
+  addEventListener('keydown',function(e){if(e.key==='Escape')closePanels();});
+  $('b-gui').addEventListener('click',function(){closePanels();go('guides');});
+  function navState(){
+    $('b-home').toggleAttribute('aria-current',false);$('b-gui').toggleAttribute('aria-current',false);
+    if(!cur)$('b-home').setAttribute('aria-current','page');else if(cur==='guides')$('b-gui').setAttribute('aria-current','page');
+    $('b-toc').disabled=!cur;
+  }
   function cond(t){
     if(!t||t.indexOf('{')<0)return t;
     return t.replace(/\{(tz|tf|tg)\}([\s\S]*?)\{\/\}/g,function(m,k,x){
@@ -345,7 +368,7 @@ footer a{color:var(--accent)}
       var li=el('li'),b=el('button');
       b.appendChild(el('span','num',String(pi+1)));b.appendChild(el('span',null,p.t));
       var hh=el('span','h',p.he);hh.lang='he';b.appendChild(hh);
-      b.addEventListener('click',function(){$('p-toc').classList.remove('open');$('b-toc').setAttribute('aria-expanded','false');sec.scrollIntoView({block:'start'});});
+      b.addEventListener('click',function(){closePanels();sec.scrollIntoView({block:'start'});});
       li.appendChild(b);toc.appendChild(li);
     });
     if(svc.g!=='gui')main.appendChild(el('div','fin','Fin de l\'office.'));
@@ -359,7 +382,7 @@ footer a{color:var(--accent)}
   var ticking=false;
   function spy(){
     ticking=false;
-    var top=document.querySelector('header.top').getBoundingClientRect().bottom+24;
+    var top=document.querySelector('header.top').getBoundingClientRect().bottom+44;
     var secs=document.querySelectorAll('section.part'),sec=null;
     for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=top)sec=secs[i];else break;}
     if(!sec)sec=secs[0];
@@ -408,8 +431,7 @@ footer a{color:var(--accent)}
   }
   function home(){
     cur=null;applyPrefs();$('ttl').textContent='Mon sidour';
-    ['p-toc','p-set'].forEach(function(p){$(p).classList.remove('open');});
-    $('b-toc').setAttribute('aria-expanded','false');$('b-set').setAttribute('aria-expanded','false');
+    closePanels();
     var main=$('main');main.textContent='';
     var sg=suggest(),h=el('div','hero');
     h.appendChild(el('small',null,'Maintenant'));h.appendChild(el('strong',null,NAMES[sg][0]));h.appendChild(el('p',null,NAMES[sg][1]));
@@ -423,7 +445,7 @@ footer a{color:var(--accent)}
     row(box,'Mettre les téfilines','Les étapes et la bénédiction',function(){go('guides',false,0);});
     row(box,'Mettre le talit','Les étapes et la bénédiction',function(){go('guides',false,1);});
     g.appendChild(box);main.appendChild(g);
-    main.appendChild(el('div','fin',"Rite séfarade. Pour adapter l'affichage à ta pratique, ouvre Réglages en haut."));
+    main.appendChild(el('div','fin',"Rite séfarade. Pour adapter l'affichage à ta pratique, ouvre Réglages en bas."));
     scrollTo(0,0);
   }
   function pick(){
@@ -436,7 +458,7 @@ footer a{color:var(--accent)}
     cur=id;render();scrollTo(0,0);
     if(part){var t=$('p'+part);if(t)t.scrollIntoView({block:'start'});}
   }
-  $('b-home').addEventListener('click',function(){go('accueil');});
+  $('b-home').addEventListener('click',function(){closePanels();go('accueil');});
   addEventListener('hashchange',function(){var h=location.hash.replace('#','');if(!DATA)return;if(h!==cur&&DATA.some(function(x){return x.id===h;}))go(h,true);else if((h===''||h==='accueil')&&cur)go('accueil',true);});
 
   applyPrefs();
