@@ -35,7 +35,7 @@
   --minyan:#63d2be; --minyan-bg:#0f2a27; --special:#c3a6ec; --special-bg:#221a30;
 }
 *{box-sizing:border-box}
-html{scroll-padding-top:165px}
+html{scroll-padding-top:110px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -43,13 +43,35 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:10px;padding:10px 0 8px}
-.brand{font-weight:700;letter-spacing:.01em;margin-right:auto}
+.brand{font-weight:700;letter-spacing:.01em;margin-right:auto;min-width:0;overflow-wrap:anywhere;line-height:1.2}
+body:not(.home) #ttl{display:none}
+#b-home{margin-right:auto}
+.ghost{white-space:nowrap}
+h1.ot{font-size:1.5rem;line-height:1.2;margin:0 0 2px}
+p.os{margin:0 0 14px;color:var(--muted)}
+body.home #b-home,body.home #b-toc,body.home .where,body.home .ticks{display:none}
+.hero{background:var(--accent);color:#fff;border-radius:16px;padding:18px 16px;margin-bottom:22px}
+.hero small{display:block;font-size:.8rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;opacity:.85}
+.hero strong{display:block;font-size:1.5rem;line-height:1.2;margin:4px 0 2px;text-wrap:balance}
+.hero p{margin:0 0 14px;opacity:.9;font-size:.95rem}
+.hero button{width:100%;background:#fff;color:#1d4fa3;border:0;border-radius:10px;padding:12px;font-weight:700;font-size:1rem}
+.hgrp{margin:0 0 20px}
+.hgrp h2{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.rows{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.rows button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:13px 14px;min-height:56px}
+.rows button:first-child{border-top:0}
+.rows button:hover{background:var(--accent-soft)}
+.rows b{display:block;font-weight:600}
+.rows small{display:block;color:var(--muted);font-size:.85rem}
+.rows .go{margin-left:auto;color:var(--muted);font-size:1.3rem;line-height:1}
+.back{display:block;width:100%;margin:18px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;font-weight:600}
+details.notice summary{cursor:pointer;font-weight:600}
+details.notice p{margin:8px 0 0}
+details.more{margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
+details.more summary{cursor:pointer;font-size:.875rem;font-weight:600;color:var(--muted);padding:6px 0}
 .brand span{font-family:var(--he);font-weight:500;color:var(--muted);margin-left:6px}
 .ghost{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:.875rem;font-weight:500}
 .ghost[aria-expanded="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
-.groups{display:flex;gap:4px;padding-bottom:8px}
-.groups button{flex:1;background:none;border:0;border-bottom:2px solid var(--line);padding:5px 4px;font-size:.9rem;font-weight:600;color:var(--muted)}
-.groups button[aria-pressed="true"]{color:var(--accent);border-bottom-color:var(--accent)}
 .tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;padding-bottom:8px}
 ol.steps{margin:12px 0 18px;padding-left:1.4em;display:flex;flex-direction:column;gap:10px}
 ol.steps li{padding-left:4px}
@@ -137,21 +159,22 @@ footer a{color:var(--accent)}
 <header class="top">
   <div class="wrap">
     <div class="bar">
-      <div class="brand">Mon sidour<span lang="he">סידור</span></div>
+      <button class="ghost" id="b-home" aria-label="Retour à l'accueil">‹ Accueil</button>
+      <div class="brand" id="ttl">Mon sidour</div>
       <button class="ghost" id="b-toc" aria-expanded="false" aria-controls="p-toc">Sommaire</button>
       <button class="ghost" id="b-set" aria-expanded="false" aria-controls="p-set">Réglages</button>
     </div>
-    <div class="groups" id="groups"></div>
-    <div class="tabs" role="tablist" id="tabs"></div>
     <div class="panel" id="p-set">
-      <div class="set"><span>Version</span><div class="seg" data-k="ver"><button data-v="ess">Essentiel</button><button data-v="full">Complet (non relu)</button></div></div>
-      <div class="set"><span>Je prie</span><div class="seg" data-k="who"><button data-v="solo">Seul</button><button data-v="minyan">En minyan</button></div></div>
-      <div class="set"><span>Affichage</span><div class="seg" data-k="disp"><button data-v="both">Les deux</button><button data-v="he">Hébreu</button><button data-v="tr">Phonétique</button></div></div>
-      <div class="set"><span>Lecture</span><div class="seg" data-k="lay"><button data-v="blk">Par blocs</button><button data-v="ln">Ligne par ligne</button></div></div>
-      <div class="set"><span>Téfilines</span><div class="seg" data-k="tf"><button data-v="1">Je les mets</button><button data-v="0">Pas encore</button></div></div>
-      <div class="set"><span>Talit gadol</span><div class="seg" data-k="tg"><button data-v="1">Je le porte</button><button data-v="0">Non</button></div></div>
-      <div class="set"><span>Tsitsit (talit katan)</span><div class="seg" data-k="tz"><button data-v="1">J'en porte</button><button data-v="0">Non</button></div></div>
+      <div class="set"><span>Je prie</span><div class="seg" data-k="who"><button data-v="solo">Seul</button><button data-v="minyan">À la synagogue</button></div></div>
+      <div class="set"><span>Texte affiché</span><div class="seg" data-k="disp"><button data-v="both">Hébreu + phonétique</button><button data-v="he">Hébreu</button><button data-v="tr">Phonétique</button></div></div>
       <div class="set"><span>Taille du texte</span><div class="seg"><button id="fs-m" aria-label="Réduire le texte">A−</button><button id="fs-p" aria-label="Agrandir le texte">A+</button></div></div>
+      <div class="set"><span>Téfilines</span><div class="seg" data-k="tf"><button data-v="1">Je les mets</button><button data-v="0">Pas encore</button></div></div>
+      <div class="set"><span>Talit</span><div class="seg" data-k="tg"><button data-v="1">Je le porte</button><button data-v="0">Non</button></div></div>
+      <details class="more"><summary>Plus de réglages</summary>
+      <div class="set"><span>Longueur</span><div class="seg" data-k="ver"><button data-v="ess">Courte</button><button data-v="full">Longue (non relue)</button></div></div>
+      <div class="set"><span>Mise en page</span><div class="seg" data-k="lay"><button data-v="blk">Par paragraphes</button><button data-v="ln">Ligne par ligne</button></div></div>
+      <div class="set"><span>Tsitsit sous la chemise</span><div class="seg" data-k="tz"><button data-v="1">J'en porte</button><button data-v="0">Non</button></div></div>
+      </details>
     </div>
     <div class="panel" id="p-toc"><ol class="toc" id="toc"></ol></div>
     <div class="where"><div class="now" id="now">Chargement</div></div>
@@ -171,14 +194,14 @@ footer a{color:var(--accent)}
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
 
   function applyPrefs(){
-    document.body.className=prefs.ver+' '+prefs.who+' d-'+prefs.disp+' l-'+prefs.lay;
+    document.body.className=prefs.ver+' '+prefs.who+' d-'+prefs.disp+' l-'+prefs.lay+(cur?'':' home');
     document.documentElement.style.setProperty('--fs',prefs.fs);
     document.querySelectorAll('.seg[data-k]').forEach(function(g){
       g.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(prefs[g.dataset.k]===b.dataset.v));});
     });
   }
   document.querySelectorAll('.seg[data-k] button').forEach(function(b){
-    b.addEventListener('click',function(){prefs[b.parentNode.dataset.k]=b.dataset.v;save();applyPrefs();if(b.parentNode.dataset.k!=='disp')render();});
+    b.addEventListener('click',function(){prefs[b.parentNode.dataset.k]=b.dataset.v;save();applyPrefs();if(cur&&b.parentNode.dataset.k!=='disp')render();});
   });
   $('fs-m').addEventListener('click',function(){prefs.fs=Math.max(.8,+(prefs.fs-.1).toFixed(2));save();applyPrefs();});
   $('fs-p').addEventListener('click',function(){prefs.fs=Math.min(1.6,+(prefs.fs+.1).toFixed(2));save();applyPrefs();});
@@ -273,12 +296,15 @@ footer a{color:var(--accent)}
     var main=$('main');main.textContent='';
     var day=new Date().getDay();
     if(svc.g==='sem'&&(day===6||(day===5&&cur==='soir'))){
-      main.appendChild(el('div','notice',"Ces offices sont ceux des jours de semaine. Pour Chabbat, choisis l'onglet Chabbat en haut de la page. Les jours de fête ne sont pas encore dans cette page."));
+      main.appendChild(el('div','notice',"C'est Chabbat : cet office est celui des jours de semaine. Reviens à l'accueil pour choisir l'office de Chabbat."));
     }
-    if(svc.g==='chab')main.appendChild(el('div','notice',"Offices de Chabbat : non relus. La phonétique de cette partie n'a pas encore été relue, y compris en version essentielle. La lecture de la Torah, la Haftara et les chants de table ne sont pas inclus."));
-    if(svc.g==='gui')main.appendChild(el('div','notice',"Guide rédigé d'après l'usage séfarade courant. Les gestes varient selon les communautés : fais-toi montrer une première fois."));
-    main.appendChild(el('div','notice',"Version en cours de relecture. La phonétique est produite automatiquement et peut contenir des erreurs : en cas de doute, le texte hébreu fait foi. Les instructions de pratique n'ont pas été validées par un rabbin. Si tu repères une erreur, signale-la à la personne qui t'a envoyé ce lien."));
-    if(prefs.ver==='full')main.appendChild(el('div','notice',"Version complète : non relue. Seules les parties de la version essentielle ont été relues. Les parties ajoutées ici, ainsi que les passages des jours particuliers, contiennent sans doute davantage d'erreurs de phonétique."));
+    main.appendChild(el('h1','ot',NAMES[svc.id][0]));main.appendChild(el('p','os',NAMES[svc.id][1]));
+    var nd=el('details','notice');nd.appendChild(el('summary',null,(svc.g==='chab'||prefs.ver==='full')?"Phonétique non relue : à lire":"Phonétique automatique : à lire"));
+    if(svc.g==='chab')nd.appendChild(el('p',null,"Les offices de Chabbat n'ont pas encore été relus. La lecture de la Torah, la Haftara et les chants de table ne sont pas inclus."));
+    if(prefs.ver==='full')nd.appendChild(el('p',null,"La version longue n'a pas été relue : elle contient sans doute davantage d'erreurs que la version courte."));
+    if(svc.g==='gui')nd.appendChild(el('p',null,"Guide rédigé d'après l'usage séfarade courant. Les gestes varient selon les communautés : fais-toi montrer une première fois."));
+    nd.appendChild(el('p',null,"La phonétique est produite automatiquement et peut contenir des erreurs : en cas de doute, le texte hébreu fait foi. Les instructions de pratique n'ont pas été validées par un rabbin. Si tu repères une erreur, signale-la à la personne qui t'a envoyé ce lien."));
+    main.appendChild(nd);
     var toc=$('toc');toc.textContent='';marks=[];SEA=season();
     var parts=svc.parts.filter(function(p){return (prefs.ver==='full'||p.ess)&&(!p.min||prefs.who==='minyan')&&(!p.req||prefs[p.req]==='1');});
     parts.forEach(function(p,pi){
@@ -323,10 +349,11 @@ footer a{color:var(--accent)}
       li.appendChild(b);toc.appendChild(li);
     });
     if(svc.g!=='gui')main.appendChild(el('div','fin','Fin de l\'office.'));
+    var bk=el('button','back',"Retour à l'accueil");bk.addEventListener('click',function(){go('accueil');});main.appendChild(bk);
     var ft=el('footer');
     ft.innerHTML="Texte hébreu : Sidour Edot HaMizra'h, d'après <a href=\"https://www.sefaria.org/Siddur_Edot_HaMizrach\">Sefaria</a> (éditions Torat Emet, licence CC BY-NC, et Shaliehsaboo). Usage non commercial uniquement. La phonétique est produite automatiquement à partir de la vocalisation, selon la prononciation séfarade : elle peut contenir des erreurs, le texte hébreu fait foi. Pour toute question de pratique, demande à ton rabbin.";
     main.appendChild(ft);
-    drawTabs(svc.g);
+    $('ttl').textContent=NAMES[svc.id][0];applyPrefs();
     spy();
   }
   var ticking=false;
@@ -366,42 +393,56 @@ footer a{color:var(--accent)}
   addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(spy);}},{passive:true});
   addEventListener('resize',spy);
 
-  var GN={sem:'Semaine',chab:'Chabbat',gui:'Guides'};
-  function drawTabs(g){
-    var gr=$('groups');gr.textContent='';
-    ['sem','chab','gui'].forEach(function(k){
-      var b=el('button',null,GN[k]);b.setAttribute('aria-pressed',String(k===g));
-      b.addEventListener('click',function(){if(k===g)return;var f=DATA.filter(function(x){return x.g===k;});
-        var want=k==='sem'?pickIn(['matin','midi','soir']):f[0].id;go(want);});
-      gr.appendChild(b);
-    });
-    var tabs=$('tabs');tabs.textContent='';
-    DATA.filter(function(x){return x.g===g;}).forEach(function(s){
-      var b=el('button','tab');b.setAttribute('role','tab');b.dataset.id=s.id;b.setAttribute('aria-selected',String(s.id===cur));
-      b.appendChild(el('b',null,s.when));b.appendChild(el('small',null,s.t));
-      b.addEventListener('click',function(){go(s.id);});
-      tabs.appendChild(b);
-    });
-  }
-  function pickIn(){var hr=new Date().getHours();return hr>=4&&hr<12?'matin':(hr>=12&&hr<18?'midi':'soir');}
-  function pick(){
-    var h=location.hash.replace('#','');
-    if(DATA.some(function(x){return x.id===h;}))return h;
+  var NAMES={matin:["Prière du matin","Cha'harit"],midi:["Prière de l'après-midi","Min'ha"],soir:["Prière du soir","Arvit"],
+    'chabbat-soir':["Vendredi soir","Accueil du Chabbat, Arvit, Kiddouch"],'chabbat-matin':["Chabbat matin","Cha'harit, Moussaf, Kiddouch"],
+    'chabbat-midi':["Chabbat après-midi","Min'ha"],'chabbat-sortie':["Sortie de Chabbat","Havdala"],guides:["Téfilines et talit","Pas à pas"]};
+  function suggest(){
     var n=new Date(),hr=n.getHours(),dy=n.getDay();
     if(dy===5&&hr>=16)return 'chabbat-soir';
     if(dy===6)return hr<4?'chabbat-soir':(hr<13?'chabbat-matin':(hr<18?'chabbat-midi':'chabbat-sortie'));
     return hr>=4&&hr<12?'matin':(hr>=12&&hr<18?'midi':'soir');
   }
-  function go(id,fromHash){
-    cur=id;if(!fromHash){try{location.hash=id;}catch(e){}}
-    render();scrollTo(0,0);
+  function row(box,t,sub,fn){
+    var b=el('button'),d=el('span');d.appendChild(el('b',null,t));d.appendChild(el('small',null,sub));
+    b.appendChild(d);b.appendChild(el('span','go','›'));b.addEventListener('click',fn);box.appendChild(b);
   }
-  addEventListener('hashchange',function(){var h=location.hash.replace('#','');if(DATA&&h!==cur&&DATA.some(function(x){return x.id===h;}))go(h,true);});
+  function home(){
+    cur=null;applyPrefs();$('ttl').textContent='Mon sidour';
+    ['p-toc','p-set'].forEach(function(p){$(p).classList.remove('open');});
+    $('b-toc').setAttribute('aria-expanded','false');$('b-set').setAttribute('aria-expanded','false');
+    var main=$('main');main.textContent='';
+    var sg=suggest(),h=el('div','hero');
+    h.appendChild(el('small',null,'Maintenant'));h.appendChild(el('strong',null,NAMES[sg][0]));h.appendChild(el('p',null,NAMES[sg][1]));
+    var st=el('button',null,'Commencer');st.addEventListener('click',function(){go(sg);});h.appendChild(st);main.appendChild(h);
+    [['Semaine','sem'],['Chabbat','chab']].forEach(function(G){
+      var g=el('div','hgrp');g.appendChild(el('h2',null,G[0]));var box=el('div','rows');
+      DATA.filter(function(x){return x.g===G[1];}).forEach(function(x){row(box,NAMES[x.id][0],NAMES[x.id][1],function(){go(x.id);});});
+      g.appendChild(box);main.appendChild(g);
+    });
+    var g=el('div','hgrp');g.appendChild(el('h2',null,'Apprendre les gestes'));var box=el('div','rows');
+    row(box,'Mettre les téfilines','Les étapes et la bénédiction',function(){go('guides',false,0);});
+    row(box,'Mettre le talit','Les étapes et la bénédiction',function(){go('guides',false,1);});
+    g.appendChild(box);main.appendChild(g);
+    main.appendChild(el('div','fin',"Rite séfarade. Pour adapter l'affichage à ta pratique, ouvre Réglages en haut."));
+    scrollTo(0,0);
+  }
+  function pick(){
+    var h=location.hash.replace('#','');
+    return DATA.some(function(x){return x.id===h;})?h:null;
+  }
+  function go(id,fromHash,part){
+    if(!fromHash){try{location.hash=id;}catch(e){}}
+    if(id==='accueil'||!id){home();return;}
+    cur=id;render();scrollTo(0,0);
+    if(part){var t=$('p'+part);if(t)t.scrollIntoView({block:'start'});}
+  }
+  $('b-home').addEventListener('click',function(){go('accueil');});
+  addEventListener('hashchange',function(){var h=location.hash.replace('#','');if(!DATA)return;if(h!==cur&&DATA.some(function(x){return x.id===h;}))go(h,true);else if((h===''||h==='accueil')&&cur)go('accueil',true);});
 
   applyPrefs();
   fetch('data.json').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
     DATA=d;
-    cur=pick();render();
+    cur=pick();if(cur)render();else home();
   }).catch(function(){
     $('main').textContent='';
     $('main').appendChild(el('div','load',"Le texte des prières n'a pas pu être chargé. Recharge la page ; si le problème persiste, le fichier data.json est manquant."));
