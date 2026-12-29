@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon sidour</title>
+<meta name="claude:search" content="Livre de prières juif (sidour) de rite séfarade : offices du matin, de l'après-midi et du soir pour la semaine et pour Chabbat, avec un guide pas à pas pour mettre les téfilines et le talit. Chaque ligne est affichée en hébreu vocalisé avec sa phonétique française juste en dessous, et des instructions en français indiquent les gestes, les passages réservés au minyan et la fin de la Amida. Présentation sobre, bleu et ambre, pensée pour le téléphone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Idée : une colonne de lecture étroite ; l'hébreu domine, la phonétique le suit, les instructions se détachent par la couleur. */
+:root{
+  --bg:#f3f5f9; --surface:#ffffff; --ink:#121a2b; --muted:#5a6478; --line:#dde3ee;
+  --accent:#1d4fa3; --accent-soft:#e4ecfa;
+  --note-bg:#fff3d1; --note-ink:#6a4900; --note-line:#e0b23c;
+  --minyan:#0d6a5b; --minyan-bg:#e2f3ef; --special:#66468f; --special-bg:#f0eaf8;
+  --he:"Frank Ruhl Libre","SBL Hebrew","Ezra SIL","Times New Roman",serif;
+  --ui:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fs:1;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0c111b; --surface:#141b29; --ink:#e8ecf4; --muted:#9ba6bb; --line:#27324a;
+    --accent:#8ab4ff; --accent-soft:#1a2740;
+    --note-bg:#2c2408; --note-ink:#f2d78d; --note-line:#a98220;
+    --minyan:#63d2be; --minyan-bg:#0f2a27; --special:#c3a6ec; --special-bg:#221a30;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0c111b; --surface:#141b29; --ink:#e8ecf4; --muted:#9ba6bb; --line:#27324a;
+  --accent:#8ab4ff; --accent-soft:#1a2740;
+  --note-bg:#2c2408; --note-ink:#f2d78d; --note-line:#a98220;
+  --minyan:#63d2be; --minyan-bg:#0f2a27; --special:#c3a6ec; --special-bg:#221a30;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:165px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:660px;margin:0 auto;padding:0 16px}
+
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 0 8px}
+.brand{font-weight:700;letter-spacing:.01em;margin-right:auto}
+.brand span{font-family:var(--he);font-weight:500;color:var(--muted);margin-left:6px}
+.ghost{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:.875rem;font-weight:500}
+.ghost[aria-expanded="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.groups{display:flex;gap:4px;padding-bottom:8px}
+.groups button{flex:1;background:none;border:0;border-bottom:2px solid var(--line);padding:5px 4px;font-size:.9rem;font-weight:600;color:var(--muted)}
+.groups button[aria-pressed="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;padding-bottom:8px}
+ol.steps{margin:12px 0 18px;padding-left:1.4em;display:flex;flex-direction:column;gap:10px}
+ol.steps li{padding-left:4px}
+ol.steps li::marker{font-weight:700;color:var(--accent)}
+.tab{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 4px 6px;text-align:center;line-height:1.2}
+.tab{min-width:0;overflow-wrap:anywhere}
+.tab b{display:block;font-size:.9rem;font-weight:600}
+.tab small{display:block;font-size:.7rem;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .tab[aria-selected="true"]{color:#0c111b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tab[aria-selected="true"]{color:#0c111b}}
+.tab[aria-selected="true"] small{color:inherit;opacity:.85}
+
+.where{display:flex;align-items:center;gap:10px;padding:0 0 8px;font-size:.875rem;min-height:30px}
+.where .now{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:500}
+.where .now em{font-style:normal;color:var(--muted);font-weight:400}
+.ticks{display:none;gap:2px;padding-bottom:8px}
+.ticks.on{display:flex}
+.ticks i{flex:1;height:5px;border-radius:2px;background:var(--line)}
+.ticks i.done{background:var(--accent)}
+.ticks i.cur{background:var(--note-line)}
+
+.panel{display:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 10px;max-height:60vh;overflow:auto}
+.panel.open{display:block}
+.set{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 0}
+.set>span{flex:0 0 120px;font-size:.875rem;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:7px 11px;font-size:.875rem;font-weight:500;border-left:1px solid var(--line)}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.toc{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.toc button{width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px;display:flex;gap:10px;align-items:baseline}
+.toc button:hover{background:var(--accent-soft)}
+.toc .num{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.8rem;min-width:1.5em}
+.toc .h{margin-left:auto;font-family:var(--he);color:var(--muted)}
+
+main{padding:16px 0 80px}
+.notice{background:var(--note-bg);color:var(--note-ink);border-radius:10px;padding:10px 12px;font-size:.9rem;margin-bottom:16px}
+section.part{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 16px 20px;margin-bottom:16px}
+.ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:10px}
+.ph h2{margin:0;font-size:1.2rem;font-weight:700;line-height:1.25;text-wrap:balance}
+.ph .phe{font-family:var(--he);font-size:1.15rem;color:var(--muted);margin-left:auto}
+.chip{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px}
+.note{background:var(--note-bg);color:var(--note-ink);border-left:3px solid var(--note-line);border-radius:0 8px 8px 0;padding:8px 12px;font-size:.92rem;margin:12px 0}
+.note b{display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin-bottom:1px}
+.hd{display:flex;align-items:center;gap:10px;margin:26px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+.hd .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--surface);display:grid;place-items:center;font-weight:700;font-size:.9rem;font-variant-numeric:tabular-nums}
+.hd .t{font-weight:600;font-size:.95rem}
+.hd .of{color:var(--muted);font-size:.8rem;margin-left:auto;white-space:nowrap}
+.sg{margin:14px 0}
+.ln{padding:5px 0}
+.he{font-family:var(--he);direction:rtl;text-align:right;font-size:calc(1.6rem*var(--fs));line-height:1.65;overflow-wrap:anywhere}
+.tr{font-size:calc(1rem*var(--fs));color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+.l-blk .ln{padding:8px 0}
+.l-blk .he{line-height:1.55}
+.l-blk .tr{line-height:1.5;margin-top:2px}
+.ln.v{border-right:3px solid var(--line);padding-right:10px}
+.ln.v .he{font-size:calc(1.35rem*var(--fs))}
+.rub{font-size:.85rem;font-weight:600;color:var(--note-ink);margin:8px 0 0}
+body.d-he .tr{display:none}
+body.d-tr .he{display:none}
+body.d-tr .tr{font-size:calc(1.2rem*var(--fs));color:var(--ink);line-height:1.5}
+.blk{border-radius:10px;margin:14px 0;padding:4px 12px 8px}
+.blk>.lab{font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:8px 0 2px}
+.blk.minyan{background:var(--minyan-bg)}
+.blk.minyan>.lab{color:var(--minyan)}
+.skipped{font-size:.85rem;color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:6px 10px;margin:12px 0}
+details.blk.special{background:var(--special-bg);padding:0 12px}
+details.blk.special summary{cursor:pointer;color:var(--special);font-size:.88rem;font-weight:600;padding:9px 0;list-style-position:inside}
+details.blk.special[open]{padding-bottom:8px}
+body.solo .blk.minyan{display:none}
+body.minyan .skipped{display:none}
+body.ess .full{display:none}
+.end{margin:26px 0 6px;border:2px solid var(--accent);border-radius:12px;padding:14px;text-align:center}
+.end strong{display:block;font-size:1.1rem;color:var(--accent)}
+.end p{margin:4px 0 0;font-size:.92rem;color:var(--muted)}
+.fin{text-align:center;color:var(--muted);font-size:.92rem;padding:8px 0 0}
+footer{color:var(--muted);font-size:.8rem;padding:24px 0 0;border-top:1px solid var(--line);margin-top:24px}
+footer a{color:var(--accent)}
+.load{padding:40px 0;color:var(--muted);text-align:center}
+@media (max-width:400px){.he{font-size:calc(1.45rem*var(--fs))}.set>span{flex-basis:100%}}
+</style>
+</head>
+<body class="ess solo d-both">
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <div class="brand">Mon sidour<span lang="he">סידור</span></div>
+      <button class="ghost" id="b-toc" aria-expanded="false" aria-controls="p-toc">Sommaire</button>
+      <button class="ghost" id="b-set" aria-expanded="false" aria-controls="p-set">Réglages</button>
+    </div>
+    <div class="groups" id="groups"></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="panel" id="p-set">
+      <div class="set"><span>Version</span><div class="seg" data-k="ver"><button data-v="ess">Essentiel</button><button data-v="full">Complet (non relu)</button></div></div>
+      <div class="set"><span>Je prie</span><div class="seg" data-k="who"><button data-v="solo">Seul</button><button data-v="minyan">En minyan</button></div></div>
+      <div class="set"><span>Affichage</span><div class="seg" data-k="disp"><button data-v="both">Les deux</button><button data-v="he">Hébreu</button><button data-v="tr">Phonétique</button></div></div>
+      <div class="set"><span>Lecture</span><div class="seg" data-k="lay"><button data-v="blk">Par blocs</button><button data-v="ln">Ligne par ligne</button></div></div>
+      <div class="set"><span>Téfilines</span><div class="seg" data-k="tf"><button data-v="1">Je les mets</button><button data-v="0">Pas encore</button></div></div>
+      <div class="set"><span>Talit gadol</span><div class="seg" data-k="tg"><button data-v="1">Je le porte</button><button data-v="0">Non</button></div></div>
+      <div class="set"><span>Tsitsit (talit katan)</span><div class="seg" data-k="tz"><button data-v="1">J'en porte</button><button data-v="0">Non</button></div></div>
+      <div class="set"><span>Taille du texte</span><div class="seg"><button id="fs-m" aria-label="Réduire le texte">A−</button><button id="fs-p" aria-label="Agrandir le texte">A+</button></div></div>
+    </div>
+    <div class="panel" id="p-toc"><ol class="toc" id="toc"></ol></div>
+    <div class="where"><div class="now" id="now">Chargement</div></div>
+    <div class="ticks" id="ticks" aria-hidden="true"></div>
+  </div>
+</header>
+<main class="wrap" id="main"><div class="load">Chargement des prières…</div></main>
+
+<script>
+(function(){
+  var KEY='sidour-prefs-v1';
+  var prefs={ver:'ess',who:'solo',disp:'both',fs:1,lay:'blk',tf:'1',tg:'0',tz:'1'};
+  try{var s=JSON.parse(localStorage.getItem(KEY)||'{}');for(var k in s)if(k in prefs)prefs[k]=s[k];}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(prefs));}catch(e){}}
+  var DATA=null,cur=null,marks=[];
+  var $=function(id){return document.getElementById(id);};
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+
+  function applyPrefs(){
+    document.body.className=prefs.ver+' '+prefs.who+' d-'+prefs.disp+' l-'+prefs.lay;
+    document.documentElement.style.setProperty('--fs',prefs.fs);
+    document.querySelectorAll('.seg[data-k]').forEach(function(g){
+      g.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(prefs[g.dataset.k]===b.dataset.v));});
+    });
+  }
+  document.querySelectorAll('.seg[data-k] button').forEach(function(b){
+    b.addEventListener('click',function(){prefs[b.parentNode.dataset.k]=b.dataset.v;save();applyPrefs();if(b.parentNode.dataset.k!=='disp')render();});
+  });
+  $('fs-m').addEventListener('click',function(){prefs.fs=Math.max(.8,+(prefs.fs-.1).toFixed(2));save();applyPrefs();});
+  $('fs-p').addEventListener('click',function(){prefs.fs=Math.min(1.6,+(prefs.fs+.1).toFixed(2));save();applyPrefs();});
+  function panel(btn,p,other,op){
+    $(btn).addEventListener('click',function(){
+      var open=!$(p).classList.contains('open');
+      $(p).classList.toggle('open',open);$(btn).setAttribute('aria-expanded',String(open));
+      $(op).classList.remove('open');$(other).setAttribute('aria-expanded','false');
+    });
+  }
+  panel('b-set','p-set','b-toc','p-toc');panel('b-toc','p-toc','b-set','p-set');
+
+  function cond(t){
+    if(!t||t.indexOf('{')<0)return t;
+    return t.replace(/\{(tz|tf|tg)\}([\s\S]*?)\{\/\}/g,function(m,k,x){
+      var on=k==='tf'?prefs.tf==='1':(k==='tg'?prefs.tg==='1':(prefs.tz==='1'||prefs.tg==='1'));
+      return on?x:'';}).trim();
+  }
+  function lower(t){return /^(Ado-naï|Élohim)/.test(t)?t:t.charAt(0).toLowerCase()+t.slice(1);}
+  function blocks(L,g){
+    var i=0;
+    while(i<L.length){
+      var l=L[i];
+      if(l[2]==='r'){var t=cond(l[1]);if(t)g.appendChild(el('div','rub',t));i++;continue;}
+      var he=[],tr=[],k=l[2],n=0;
+      while(i<L.length&&L[i][2]===k&&n<6){
+        var x=L[i];he.push(x[0]);
+        var prev=tr.length?tr[tr.length-1]:'';
+        tr.push(!prev||/[.:!?]$/.test(prev)?x[1]:lower(x[1]));
+        i++;n++;
+      }
+      g.appendChild(lineNode([he.join(' '),tr.join(' '),k]));
+    }
+  }
+  function lineNode(l){
+    if(l[2]==='r'){var t=cond(l[1]);return t?el('div','rub',t):document.createTextNode('');}
+    var d=el('div','ln'+(l[2]==='v'?' v':''));
+    var h=el('div','he',l[0]);h.lang='he';d.appendChild(h);
+    d.appendChild(el('div','tr',l[1]));
+    return d;
+  }
+  function season(){
+    try{
+      var d=new Date();if(cur==='soir')d=new Date(d.getTime()+864e5);
+      var m='',day=0;
+      new Intl.DateTimeFormat('en-u-ca-hebrew',{month:'long',day:'numeric'}).formatToParts(d).forEach(function(p){if(p.type==='month')m=p.value;if(p.type==='day')day=+p.value;});
+      if(!/^(Tishri|Heshvan|Kislev|Tevet|Shevat|Adar|Adar I|Adar II|Nisan|Iyar|Sivan|Tamuz|Av|Elul)$/.test(m)||!day)return null;
+      var cold=/^(Heshvan|Kislev|Tevet|Shevat|Adar)/.test(m);
+      var tal=(cold||(m==='Tishri'&&day>=23)||(m==='Nisan'&&day<15))?'w':'s';
+      var g=new Date(),y=g.getFullYear()+1,mo=g.getMonth(),dd=g.getDate(),bar='s';
+      if(mo===11){var st=(y%4===0&&(y%100!==0||y%400===0))?5:4;bar=(dd>st||(dd===st&&cur==='soir'))?'w':'s';}
+      else if(mo<=4){bar=(/^(Tevet|Shevat|Adar)/.test(m)||(m==='Nisan'&&day<15))?'w':'s';}
+      return {tal:tal,bar:bar};
+    }catch(e){return null;}
+  }
+  var SEA=null,TOT=19;
+  function segNode(s,amida){
+    var f=document.createDocumentFragment();
+    if(SEA&&s.se&&s.se!==SEA.bar)return f;
+    var L=s.L,nn=s.n;
+    if(SEA&&s.se){if(!L.length)return f;nn=(SEA.bar==='w'?"Nous sommes en hiver : on dit Barekh alénou, du soir du 4 décembre (le 5 l'année qui précède une année bissextile) jusqu'à la veille de Pessa'h.":"Nous sommes en été : on dit Barékhénou, de Pessa'h jusqu'au soir du 4 décembre (le 5 l'année qui précède une année bissextile).")+" Choisi d'après la date d'aujourd'hui, règle de la diaspora.";}
+    if(SEA&&L.some(function(l){return l[2]==='r'&&l[1]==='En été';})){
+      var keep=true;L=L.filter(function(l){
+        if(l[2]==='r'&&l[1]==='En été'){keep=SEA.tal==='s';return false;}
+        if(l[2]==='r'&&l[1]==='En hiver'){keep=SEA.tal==='w';return false;}
+        return keep;});
+      nn=(SEA.tal==='w'?"Nous sommes en hiver : on dit Machiv haroua'h oumorid haguéchém, de Chémini Atséret à Pessa'h.":"Nous sommes en été : on dit Morid hatal, de Pessa'h à Chémini Atséret.")+" Choisi d'après la date d'aujourd'hui.";
+    }
+    if(s.hd){
+      var p=s.hd.split('|'),n=+p[0];
+      var h=el('div','hd');h.dataset.n=n;h.dataset.t=p[1];
+      h.appendChild(el('span','n',n?String(n):'✓'));
+      h.appendChild(el('span','t',p[1]));
+      if(n)h.appendChild(el('span','of',n+' sur '+TOT));
+      f.appendChild(h);
+    }
+    if(nn){var nt=el('div','note');nt.appendChild(el('b',null,'Instruction'));nt.appendChild(document.createTextNode(nn));f.appendChild(nt);}
+    nn=cond(nn);
+    if(L.length){var g=el('div','sg');if(prefs.lay==='ln')L.forEach(function(l){g.appendChild(lineNode(l));});else blocks(L,g);f.appendChild(g);}
+    if(s.end){
+      var e=el('div','end');e.dataset.end='1';
+      e.appendChild(el('strong',null,'Fin de la Amida'));
+      e.appendChild(el('p',null,prefs.who==='minyan'
+        ?"Reste à l'endroit où tu as reculé, pieds joints, jusqu'à la Kédoucha de la répétition de l'officiant. Tu peux de nouveau répondre Amen."
+        :"Tu as terminé. Reste quelques secondes à l'endroit où tu as reculé, puis reprends ta place. Tu peux de nouveau parler."));
+      f.appendChild(e);
+    }
+    return f;
+  }
+  function render(){
+    var svc=DATA.filter(function(x){return x.id===cur;})[0];
+    var main=$('main');main.textContent='';
+    var day=new Date().getDay();
+    if(svc.g==='sem'&&(day===6||(day===5&&cur==='soir'))){
+      main.appendChild(el('div','notice',"Ces offices sont ceux des jours de semaine. Pour Chabbat, choisis l'onglet Chabbat en haut de la page. Les jours de fête ne sont pas encore dans cette page."));
+    }
+    if(svc.g==='chab')main.appendChild(el('div','notice',"Offices de Chabbat : non relus. La phonétique de cette partie n'a pas encore été relue, y compris en version essentielle. La lecture de la Torah, la Haftara et les chants de table ne sont pas inclus."));
+    if(svc.g==='gui')main.appendChild(el('div','notice',"Guide rédigé d'après l'usage séfarade courant. Les gestes varient selon les communautés : fais-toi montrer une première fois."));
+    main.appendChild(el('div','notice',"Version en cours de relecture. La phonétique est produite automatiquement et peut contenir des erreurs : en cas de doute, le texte hébreu fait foi. Les instructions de pratique n'ont pas été validées par un rabbin. Si tu repères une erreur, signale-la à la personne qui t'a envoyé ce lien."));
+    if(prefs.ver==='full')main.appendChild(el('div','notice',"Version complète : non relue. Seules les parties de la version essentielle ont été relues. Les parties ajoutées ici, ainsi que les passages des jours particuliers, contiennent sans doute davantage d'erreurs de phonétique."));
+    var toc=$('toc');toc.textContent='';marks=[];SEA=season();
+    var parts=svc.parts.filter(function(p){return (prefs.ver==='full'||p.ess)&&(!p.min||prefs.who==='minyan')&&(!p.req||prefs[p.req]==='1');});
+    parts.forEach(function(p,pi){
+      var sec=el('section','part');sec.id='p'+pi;sec.dataset.t=p.t;sec.dataset.k=p.k||'';sec.dataset.i=pi+1;sec.dataset.tot=p.tot||19;TOT=p.tot||19;
+      var ph=el('div','ph');ph.appendChild(el('h2',null,p.t));
+      if(p.pos)ph.appendChild(el('span','chip',p.pos));
+      var he=el('span','phe',p.he);he.lang='he';he.dir='rtl';ph.appendChild(he);sec.appendChild(ph);
+      var it=cond(p.intro);if(it){var nt=el('div','note');nt.appendChild(el('b',null,'À savoir'));nt.appendChild(document.createTextNode(it));sec.appendChild(nt);}
+      if(p.steps&&p.steps.length){var ol=el('ol','steps');p.steps.forEach(function(t){ol.appendChild(el('li',null,t));});sec.appendChild(ol);}
+      var i=0,S=p.segs,others=null;
+      while(i<S.length){
+        var s=S[i],c=s.c||'';
+        if(c==='minyan'||c==='special'){
+          var j=i;while(j<S.length&&S[j].c===c&&S[j].l===s.l)j++;
+          var box;
+          if(c==='special'){box=el('details','blk special');box.appendChild(el('summary',null,s.l));}
+          else{box=el('div','blk minyan');box.appendChild(el('div','lab',s.l));
+            sec.appendChild(el('div','skipped',s.l.replace(' · seulement avec minyan','')+' : réservé au minyan, on passe à la suite.'));}
+          for(var k=i;k<j;k++)box.appendChild(segNode(S[k]));
+          sec.appendChild(box);i=j;continue;
+        }
+        if(c.charAt(0)==='d'&&c.length===2){
+          if(+c.charAt(1)===day){sec.appendChild(segNode(s));}
+          else{
+            if(!others){others=el('details','blk special');others.appendChild(el('summary',null,'Psaumes des autres jours de la semaine'));}
+            others.appendChild(segNode(s));
+          }
+          i++;
+          if(others&&(i>=S.length||!(S[i].c&&S[i].c.charAt(0)==='d'&&S[i].c.length===2))){sec.appendChild(others);others=null;}
+          continue;
+        }
+        var node=segNode(s);
+        if(c==='full'){var w=el('div','full');w.appendChild(node);sec.appendChild(w);}
+        else sec.appendChild(node);
+        i++;
+      }
+      main.appendChild(sec);
+      var li=el('li'),b=el('button');
+      b.appendChild(el('span','num',String(pi+1)));b.appendChild(el('span',null,p.t));
+      var hh=el('span','h',p.he);hh.lang='he';b.appendChild(hh);
+      b.addEventListener('click',function(){$('p-toc').classList.remove('open');$('b-toc').setAttribute('aria-expanded','false');sec.scrollIntoView({block:'start'});});
+      li.appendChild(b);toc.appendChild(li);
+    });
+    if(svc.g!=='gui')main.appendChild(el('div','fin','Fin de l\'office.'));
+    var ft=el('footer');
+    ft.innerHTML="Texte hébreu : Sidour Edot HaMizra'h, d'après <a href=\"https://www.sefaria.org/Siddur_Edot_HaMizrach\">Sefaria</a> (éditions Torat Emet, licence CC BY-NC, et Shaliehsaboo). Usage non commercial uniquement. La phonétique est produite automatiquement à partir de la vocalisation, selon la prononciation séfarade : elle peut contenir des erreurs, le texte hébreu fait foi. Pour toute question de pratique, demande à ton rabbin.";
+    main.appendChild(ft);
+    drawTabs(svc.g);
+    spy();
+  }
+  var ticking=false;
+  function spy(){
+    ticking=false;
+    var top=document.querySelector('header.top').getBoundingClientRect().bottom+24;
+    var secs=document.querySelectorAll('section.part'),sec=null;
+    for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=top)sec=secs[i];else break;}
+    if(!sec)sec=secs[0];
+    if(!sec)return;
+    var now=$('now'),tk=$('ticks');now.textContent='';
+    var total=secs.length,amida=sec.dataset.k==='amida',n=-1,title='',ended=false;
+    if(amida){
+      var hs=sec.querySelectorAll('.hd');
+      for(var j=0;j<hs.length;j++){
+        if(hs[j].offsetParent===null)continue;
+        if(hs[j].getBoundingClientRect().top<=top){n=+hs[j].dataset.n;title=hs[j].dataset.t;}
+      }
+      var e=sec.querySelector('.end');if(e&&e.getBoundingClientRect().top<=top)ended=true;
+    }
+    now.appendChild(document.createTextNode(sec.dataset.t+' '));
+    var em=el('em');
+    if(amida&&ended)em.textContent='· terminée';
+    var tot=+sec.dataset.tot||19;
+    if(amida&&ended){}
+    else if(amida&&n>0)em.textContent='· bénédiction '+n+' sur '+tot+' · '+title;
+    else if(amida&&n===0)em.textContent='· conclusion, après les '+tot+' bénédictions';
+    else em.textContent='· partie '+sec.dataset.i+' sur '+total;
+    now.appendChild(em);
+    tk.classList.toggle('on',amida);
+    if(amida){
+      if(tk.children.length!==tot){tk.textContent='';for(var t=0;t<tot;t++)tk.appendChild(el('i'));}
+      var is=tk.children;
+      for(var q=0;q<tot;q++){is[q].className=(ended||n===0||q<n-1)?'done':(q===n-1?'cur':'');}
+    }
+  }
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(spy);}},{passive:true});
+  addEventListener('resize',spy);
+
+  var GN={sem:'Semaine',chab:'Chabbat',gui:'Guides'};
+  function drawTabs(g){
+    var gr=$('groups');gr.textContent='';
+    ['sem','chab','gui'].forEach(function(k){
+      var b=el('button',null,GN[k]);b.setAttribute('aria-pressed',String(k===g));
+      b.addEventListener('click',function(){if(k===g)return;var f=DATA.filter(function(x){return x.g===k;});
+        var want=k==='sem'?pickIn(['matin','midi','soir']):f[0].id;go(want);});
+      gr.appendChild(b);
+    });
+    var tabs=$('tabs');tabs.textContent='';
+    DATA.filter(function(x){return x.g===g;}).forEach(function(s){
+      var b=el('button','tab');b.setAttribute('role','tab');b.dataset.id=s.id;b.setAttribute('aria-selected',String(s.id===cur));
+      b.appendChild(el('b',null,s.when));b.appendChild(el('small',null,s.t));
+      b.addEventListener('click',function(){go(s.id);});
+      tabs.appendChild(b);
+    });
+  }
+  function pickIn(){var hr=new Date().getHours();return hr>=4&&hr<12?'matin':(hr>=12&&hr<18?'midi':'soir');}
+  function pick(){
+    var h=location.hash.replace('#','');
+    if(DATA.some(function(x){return x.id===h;}))return h;
+    var n=new Date(),hr=n.getHours(),dy=n.getDay();
+    if(dy===5&&hr>=16)return 'chabbat-soir';
+    if(dy===6)return hr<4?'chabbat-soir':(hr<13?'chabbat-matin':(hr<18?'chabbat-midi':'chabbat-sortie'));
+    return hr>=4&&hr<12?'matin':(hr>=12&&hr<18?'midi':'soir');
+  }
+  function go(id,fromHash){
+    cur=id;if(!fromHash){try{location.hash=id;}catch(e){}}
+    render();scrollTo(0,0);
+  }
+  addEventListener('hashchange',function(){var h=location.hash.replace('#','');if(DATA&&h!==cur&&DATA.some(function(x){return x.id===h;}))go(h,true);});
+
+  applyPrefs();
+  fetch('data.json').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
+    DATA=d;
+    cur=pick();render();
+  }).catch(function(){
+    $('main').textContent='';
+    $('main').appendChild(el('div','load',"Le texte des prières n'a pas pu être chargé. Recharge la page ; si le problème persiste, le fichier data.json est manquant."));
+    $('now').textContent='';
+  });
+})();
+</script>
+</body>
+</html>
