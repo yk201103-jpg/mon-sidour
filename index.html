@@ -52,7 +52,8 @@ body:not(.home) #ttl{display:none}
 body.home .where,body.home .ticks{display:none}
 body.home header.top{border-bottom-color:transparent}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.nav .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:0 4px}
+.nav .wrap{display:grid;grid-template-columns:repeat(3,1fr);padding:0 4px}
+#b-toc,#p-toc{display:none!important}
 .nav button{background:none;border:0;padding:8px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.7rem;font-weight:600;color:var(--muted);min-height:54px}
 .nav button[aria-current="page"],.nav button[aria-expanded="true"]{color:var(--accent)}
 .nav button:disabled{opacity:.35;cursor:default}
